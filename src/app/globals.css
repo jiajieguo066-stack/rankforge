@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #ffffff;
+  --paper-2: #f7f4ee;
+  --card: #ffffff;
+  --ink: #171614;
+  --ink-soft: #3f3b36;
+  --muted: #6d675f;
+  --line: #ece6db;
+  --line-strong: #ddd4c6;
+  --copper: #d97706;
+  --copper-deep: #b45309;
+  --forest: #1f7a4d;
+  --forest-deep: #16633e;
+  --forest-soft: #e8f6ee;
+  --coral: #e36b4a;
+  --danger: #b42318;
+  --shadow: 0 1px 2px rgba(23, 22, 20, 0.04), 0 16px 40px -24px rgba(55, 42, 24, 0.22);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-copper: var(--copper);
+  --color-forest: var(--forest);
+  --color-forest-soft: var(--forest-soft);
+  --color-copper-deep: var(--copper-deep);
+  --color-coral: var(--coral);
+  --font-sans: var(--font-jakarta);
+  --font-serif: var(--font-jakarta);
+  --font-mono: var(--font-geist-mono);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+h1, h2, h3, .serif {
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+
+a { color: inherit; }
+
+::selection { background: #d9f3e4; }
+
+.hairline {
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.glass {
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.float-pill {
+  animation: floaty 5.5s ease-in-out infinite;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rise { animation: rise 0.55s ease both; }
+
+input, textarea, select {
+  font: inherit;
+}
+
+button { cursor: pointer; }
+
+.app-scroll::-webkit-scrollbar { width: 10px; height: 10px; }
+.app-scroll::-webkit-scrollbar-thumb { background: #ddd4c6; border-radius: 99px; }
